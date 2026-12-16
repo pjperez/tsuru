@@ -1,0 +1,16 @@
+{
+  "name": "tsuru-16k",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --quick",
+    "test": "node test.mjs",
+    "start": "node serve.mjs"
+  },
+  "devDependencies": {
+    "@gfx/zopfli": "1.0.15",
+    "binaryen": "132.0.0",
+    "terser": "5.51.4"
+  }
+}
