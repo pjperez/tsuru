@@ -18,6 +18,8 @@ Each clean pass brings another white crane into formation, up to eight. Four in 
 
 Run `TSURU.exe` on **Windows 11 on Arm** with a Direct3D 11 GPU. That's the only file you need. The first launch can take a moment while Windows compiles the shaders.
 
+On an Apple silicon Mac, [build the native app](macos/README.md) and press **Return** to fly
+
 Press **Enter** to launch. Steer with **A/D** or **←/→**. Hold **Space** to fold your wings under the red curtains marked with arrows. Release it to glide over the low rails. Aim the crane's body between the pillars.
 
 | Input | Action |
@@ -29,14 +31,14 @@ Press **Enter** to launch. Steer with **A/D** or **←/→**. Hold **Space** to 
 
 ## What fits in 16 KiB?
 
-The GIF above takes more space than **497 copies of the game**, including the music. The size limit applies to the shipped executable: **16,384 bytes**. The preview and build tools aren't part of it.
+The GIF above takes more space than **497 copies of the game**, including the music. The size limit applies to the shipped Windows executable: **16,384 bytes**. The preview and build tools aren't part of it.
 
 - **The crane** starts as [18 points and 24 triangles](folds.mjs) for half a bird. The vertex shader mirrors the folds, flaps the wings and sweeps them back for a dive.
 - **The lake** uses [a second, upside-down copy of the scene](lake.hlsl). The depth buffer resolves the reflections, then ripples bend them around the crane's wake.
-- **The music** is [*Returning Water*](music.mjs), an original 120 BPM score. An [eight-voice stereo synth](sound.h) plays it live with percussion, delay and reverb. The [flight clock](tsuru.c) follows the audio playhead so gates land on the beat.
+- **The music** is [*Returning Water*](music.mjs), an original 120 BPM score. An [eight-voice stereo synth](sound.h) plays it live with percussion, delay and reverb. The [flight clock](sound.h) follows the audio playhead so gates land on the beat.
 - **The packing** happens in [forge.mjs](forge.mjs). It minifies the shaders and compresses them with the course, geometry, lettering and score into [paper.h](paper.h).
 
-TSURU runs as native C and HLSL. It uses Windows' Kernel32, User32, Direct3D 11, D3DCompiler_47, Cabinet (MSZIP), WinMM and XInput 1.4. There's no browser, external game engine, recorded soundtrack or network request.
+The Windows version runs as native C and HLSL. It uses Windows' Kernel32, User32, Direct3D 11, D3DCompiler_47, Cabinet (MSZIP), WinMM and XInput 1.4. There's no browser, external game engine, recorded soundtrack or network request.
 
 ## Build from source
 

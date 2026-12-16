@@ -3,10 +3,14 @@
 #define BLOCK 768
 #define QUEUE 4
 #define SCORE (raw+OFFSET+256+MODELS_SIZE)
+#ifdef _WIN32
 static HWAVEOUT out;
 static WAVEHDR headers[QUEUE];
 static short pcm[QUEUE][2*BLOCK];
 static int cursor, pending, slot;
+#else
+static int cursor, pending;
+#endif
 static unsigned submitted,downbeat;
 static float sine[4096],pitch[128];
 static float phase[8],frequency[8],amp[8],env[8];
@@ -105,6 +109,7 @@ static void mix(short *dst,int count){
         }
     }
 }
+#ifdef _WIN32
 static void audioInit(void){
     static const WAVEFORMATEX fmt={WAVE_FORMAT_PCM,2,RATE,4*RATE,4,16};
     tune();
@@ -139,3 +144,4 @@ static void audio(void){
         slot=(slot+1)%QUEUE;
     }
 }
+#endif
